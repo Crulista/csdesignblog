@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaptainSide: You Take Care of Development, Our Job is Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --yellow: #FFD600;
+    --purple: #C944FF;
+    --purple-dark: #9A1FD4;
+    --purple-deep: #2D0045;
+    --navy: #000000;
+    --navy2: #0e0010;
+    --white: #FFFFFF;
+    --gray: #b8a8c8;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #000;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+  /* Purple noise texture overlay on entire page */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 20%, rgba(201,68,255,0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 70%, rgba(153,31,212,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 50% 50%, rgba(201,68,255,0.04) 0%, transparent 70%);
+  }
+  body > * { position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,0,12,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,68,255,0.18);
+    display: flex; align-items: center;
+    justify-content: space-between; padding: 0 32px; height: 60px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--white); letter-spacing: 2px; line-height: 1; }
+  .nav-logo-sub { font-size: 8px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase; margin-top: -1px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { font-weight: 600; font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; padding: 7px 14px; border-radius: 6px; transition: color 0.18s, background 0.18s; }
+  .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+  .nav-links a.active { color: var(--white); }
+  .chevron { font-size: 9px; opacity: 0.5; }
+  .nav-cta {
+    background: var(--yellow) !important;
+    color: #000 !important;
+    border-radius: 20px !important;
+    padding: 8px 18px !important;
+    font-weight: 900 !important;
+    font-size: 13px !important;
+    box-shadow: 0 0 16px rgba(255,214,0,0.3);
+    transition: box-shadow 0.2s, transform 0.15s !important;
+    display: flex !important; align-items: center !important; gap: 6px !important;
+  }
+  .nav-cta:hover { box-shadow: 0 0 28px rgba(255,214,0,0.5) !important; transform: translateY(-1px); background: var(--yellow) !important; color: #000 !important; }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding-top: 60px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 70% 50%, rgba(201,68,255,0.15) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,214,0,0.05) 0%, transparent 60%), #000; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,68,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(201,68,255,0.06) 1px, transparent 1px); background-size: 64px 64px; animation: gridPan 24s linear infinite; }
+  @keyframes gridPan { 0% { transform: translateY(0); } 100% { transform: translateY(64px); } }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; animation: orbFloat ease-in-out infinite; }
+  .orb-1 { width: 500px; height: 500px; background: rgba(201,68,255,0.2); right: 5%; top: 10%; animation-duration: 14s; }
+  .orb-2 { width: 280px; height: 280px; background: rgba(255,214,0,0.12); right: 30%; bottom: 10%; animation-duration: 20s; animation-delay: -6s; }
+  .orb-3 { width: 180px; height: 180px; background: rgba(201,68,255,0.15); left: 10%; top: 30%; animation-duration: 17s; animation-delay: -3s; }
+  @keyframes orbFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-28px) scale(1.04); } }
+
+  /* Game card */
+  .hero-game-card { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: 300px; background: #fff; border-radius: 22px; padding: 26px 22px; box-shadow: 0 0 0 1px rgba(201,68,255,0.3), 0 32px 80px rgba(0,0,0,0.6), 0 0 40px rgba(201,68,255,0.25); animation: cardFloat 5s ease-in-out infinite; color: #18002A; }
+  @keyframes cardFloat { 0%, 100% { transform: translateY(-50%) rotate(-1.5deg); } 50% { transform: translateY(calc(-50% - 14px)) rotate(0.5deg); } }
+  .card-header { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 2px; color: #18002A; border-bottom: 2px dashed #ddd; padding-bottom: 12px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .card-badge { background: var(--yellow); color: #18002A; font-family: 'Barlow', sans-serif; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 4px; letter-spacing: 1px; margin-left: auto; }
+  .card-restart { width: 30px; height: 30px; border: 1.5px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: transform 0.3s; }
+  .card-restart:hover { transform: rotate(180deg); }
+  .game-row { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid #f0f0f0; cursor: pointer; border-radius: 8px; transition: background 0.15s; }
+  .game-row:hover { background: #f5f5f5; }
+  .game-row:last-child { border-bottom: none; }
+  .game-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .game-name { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: #6c00bb; flex: 1; }
+  .game-check { width: 26px; height: 26px; border: 2px dashed #ccc; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; transition: all 0.2s; }
+  .game-check.checked { border: 2px solid #c944ff; color: #c944ff; font-size: 18px; background: rgba(201,68,255,0.08); }
+
+  /* Hero content */
+  .hero-content { position: relative; z-index: 10; padding: 80px 64px; max-width: 700px; }
+  .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; color: var(--yellow); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 18px; animation: fadeUp 0.6s ease both; }
+  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(60px, 7.5vw, 96px); font-weight: 900; line-height: 0.93; margin-bottom: 12px; animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-title .w { color: var(--white); }
+  .hero-title .y { color: var(--yellow); }
+  .hero-title .p { color: var(--purple); }
+  .hero-tagline { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; color: var(--yellow); letter-spacing: 0.5px; margin: 20px 0 24px; animation: fadeUp 0.7s 0.18s ease both; opacity: 0.9; }
+  .hero-desc { font-size: 16px; color: var(--gray); line-height: 1.7; max-width: 480px; margin-bottom: 40px; animation: fadeUp 0.7s 0.24s ease both; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s 0.32s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Buttons */
+  .btn-yellow { background: var(--yellow); color: var(--navy); font-weight: 900; font-size: 15px; padding: 14px 30px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 22px rgba(255,214,0,0.35); font-family: 'Barlow', sans-serif; }
+  .btn-yellow:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,214,0,0.5); }
+  .btn-purple { background: linear-gradient(135deg, var(--purple-dark), var(--purple)); color: var(--white); font-weight: 900; font-size: 15px; padding: 14px 30px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 22px rgba(201,68,255,0.35); font-family: 'Barlow', sans-serif; }
+  .btn-purple:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,68,255,0.5); }
+  .btn-dark { background: var(--navy); color: var(--yellow); font-family: 'Barlow', sans-serif; font-weight: 900; font-size: 16px; padding: 16px 40px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 22px rgba(0,0,0,0.2); }
+  .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+
+  /* STATS */
+  .stats-strip { background: var(--yellow); padding: 30px 64px; display: flex; align-items: center; justify-content: center; }
+  .stat-item { flex: 1; text-align: center; padding: 0 20px; border-right: 2px solid rgba(0,0,0,0.12); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: #000; line-height: 1; }
+  .stat-label { font-size: 12px; font-weight: 700; color: rgba(0,0,0,0.5); letter-spacing: 2.5px; text-transform: uppercase; margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 100px 64px; }
+  .eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; color: var(--purple); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(40px, 5vw, 66px); font-weight: 900; line-height: 1; margin-bottom: 18px; color: var(--white); }
+  .section-title .y { color: var(--yellow); }
+  .section-title .p { color: var(--purple); }
+  .section-desc { font-size: 15px; color: var(--gray); line-height: 1.7; max-width: 540px; margin-bottom: 56px; }
+
+  /* PLATFORM */
+  .platform { background: #050008; }
+  .platform-inner { max-width: 1200px; margin: 0 auto; }
+  .platform-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+  .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .platform-card { background: rgba(201,68,255,0.05); border: 1px solid rgba(201,68,255,0.15); border-radius: 16px; padding: 30px 26px; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background 0.2s; position: relative; overflow: hidden; }
+  .platform-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--yellow)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .platform-card:hover { transform: translateY(-5px); border-color: rgba(201,68,255,0.4); background: rgba(201,68,255,0.1); }
+  .platform-card:hover::before { transform: scaleX(1); }
+  .card-icon { font-size: 34px; margin-bottom: 18px; }
+  .card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .card-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* FORMS */
+  .forms-section { background: #000; }
+  .forms-inner { max-width: 1100px; margin: 0 auto; }
+  .forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .form-card { border-radius: 20px; padding: 40px 36px; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .form-card:hover { transform: translateY(-4px); }
+  .form-card-market { background: linear-gradient(135deg, rgba(255,214,0,0.1) 0%, rgba(255,214,0,0.03) 100%); border: 1px solid rgba(255,214,0,0.28); }
+  .form-card-market:hover { box-shadow: 0 16px 50px rgba(255,214,0,0.12); }
+  .form-card-publish { background: linear-gradient(135deg, rgba(201,68,255,0.12) 0%, rgba(201,68,255,0.03) 100%); border: 1px solid rgba(201,68,255,0.28); }
+  .form-card-publish:hover { box-shadow: 0 16px 50px rgba(201,68,255,0.12); }
+  .form-label-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 6px 14px; border-radius: 6px; margin-bottom: 20px; }
+  .tag-yellow { background: rgba(255,214,0,0.15); color: var(--yellow); border: 1px solid rgba(255,214,0,0.3); }
+  .tag-purple { background: rgba(201,68,255,0.15); color: var(--purple); border: 1px solid rgba(201,68,255,0.3); }
+  .form-card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 900; color: var(--white); margin-bottom: 10px; line-height: 1; }
+  .form-card-desc { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 28px; }
+  .inline-form { display: flex; flex-direction: column; gap: 12px; }
+  .inline-form input, .inline-form textarea {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 12px 16px; color: var(--white); font-size: 14px;
+    font-family: 'Barlow', sans-serif; outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .inline-form input::placeholder, .inline-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-card-market .inline-form input:focus, .form-card-market .inline-form textarea:focus { border-color: var(--yellow); }
+  .form-card-publish .inline-form input:focus, .form-card-publish .inline-form textarea:focus { border-color: var(--purple); }
+  textarea { resize: vertical; min-height: 90px; }
+  .submit-btn { border: none; border-radius: 10px; padding: 14px 28px; font-weight: 900; font-size: 15px; cursor: pointer; font-family: 'Barlow', sans-serif; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; gap: 8px; justify-content: center; width: 100%; }
+  .submit-btn:hover { transform: translateY(-2px); }
+  .submit-yellow { background: var(--yellow); color: #000; box-shadow: 0 4px 18px rgba(255,214,0,0.3); }
+  .submit-yellow:hover { box-shadow: 0 8px 28px rgba(255,214,0,0.45); }
+  .submit-purple { background: linear-gradient(135deg, var(--purple-dark), var(--purple)); color: var(--white); box-shadow: 0 4px 18px rgba(201,68,255,0.3); }
+  .submit-purple:hover { box-shadow: 0 8px 28px rgba(201,68,255,0.45); }
+
+  /* PROCESS */
+  .process { background: #050008; }
+  .process-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .steps { display: flex; flex-direction: column; }
+  .step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: padding-left 0.2s; }
+  .step:hover { padding-left: 8px; }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--purple); opacity: 0.3; min-width: 52px; line-height: 1; transition: opacity 0.2s; }
+  .step:hover .step-num { opacity: 1; }
+  .step-title { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 5px; }
+  .step-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
+  .dashboard { background: #000; border-radius: 22px; padding: 36px; border: 1px solid rgba(201,68,255,0.2); box-shadow: 0 0 60px rgba(201,68,255,0.08); }
+  .dash-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(201,68,255,0.12); border: 1px solid rgba(201,68,255,0.25); color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 6px; margin-bottom: 20px; }
+  .dash-title { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; color: var(--white); margin-bottom: 6px; }
+  .dash-sub { font-size: 13px; color: var(--gray); margin-bottom: 28px; }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .metric { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: background 0.2s; }
+  .metric:hover { background: rgba(201,68,255,0.08); }
+  .metric-val { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--yellow); line-height: 1; }
+  .metric-lbl { font-size: 11px; font-weight: 700; color: var(--gray); margin-top: 4px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .metric-full { grid-column: 1 / -1; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #000; }
+  .test-inner { max-width: 1200px; margin: 0 auto; }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
+  .test-card { background: rgba(201,68,255,0.05); border: 1px solid rgba(201,68,255,0.15); border-radius: 16px; padding: 26px 22px; transition: transform 0.2s, border-color 0.2s; }
+  .test-card:hover { transform: translateY(-5px); border-color: rgba(201,68,255,0.35); }
+  .stars { font-size: 14px; color: var(--yellow); letter-spacing: 2px; margin-bottom: 14px; }
+  .quote { font-size: 15px; color: rgba(255,255,255,0.88); line-height: 1.65; margin-bottom: 20px; }
+  .author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .author-name { font-size: 14px; font-weight: 700; color: var(--white); }
+  .author-role { font-size: 12px; color: var(--gray); }
+
+  /* CTA */
+  .cta-band { background: var(--yellow); padding: 90px 64px; text-align: center; }
+  .cta-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: rgba(0,0,0,0.45); margin-bottom: 16px; }
+  .cta-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(46px, 6vw, 82px); font-weight: 900; color: var(--navy); line-height: 0.95; margin-bottom: 14px; }
+  .cta-sub { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(18px, 2.5vw, 26px); font-weight: 700; color: #6c00bb; margin-bottom: 18px; }
+  .cta-desc { font-size: 16px; color: rgba(0,0,0,0.55); max-width: 520px; margin: 0 auto 40px; line-height: 1.65; }
+
+  /* FOOTER */
+  footer { background: #000; padding: 60px 64px 36px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 48px; }
+  .footer-brand-name { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--yellow); letter-spacing: 2px; }
+  .footer-brand-tag { font-size: 13px; color: var(--gray); margin-top: 8px; max-width: 240px; line-height: 1.5; }
+  .footer-col-title { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { color: var(--gray); font-size: 14px; text-decoration: none; transition: color 0.18s; }
+  .footer-links a:hover { color: var(--purple); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.25); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes pulseBtn {
+    0%, 100% { box-shadow: 0 4px 24px rgba(201,68,255,0.5); transform: scale(1); }
+    50% { box-shadow: 0 8px 40px rgba(201,68,255,0.8); transform: scale(1.02); }
+  }
+  #status-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #ff3b3b; margin-left: auto;
+    box-shadow: 0 0 6px rgba(255,59,59,0.7);
+    transition: background 0.4s, box-shadow 0.4s;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 80px 24px 60px; }
+    .hero-game-card { display: none; }
+    section { padding: 60px 24px; }
+    .stats-strip { padding: 24px 20px; flex-wrap: wrap; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding: 14px; min-width: 50%; }
+    .platform-grid, .forms-grid, .test-grid { grid-template-columns: 1fr; }
+    .process-inner { grid-template-columns: 1fr; gap: 40px; }
+    .cta-band { padding: 60px 24px; }
+    footer { padding: 48px 24px 28px; }
+    .footer-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="/mnt/user-data/uploads/cslogo_black_bg.jpg" alt="CaptainSide Logo">
+    <div>
+      <div class="nav-logo-text">Captain Side</div>
+      <div class="nav-logo-sub">Let's Ship</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="captainside-blog.html">Blog</a></li>
+    <li><a href="#marketing">Market Your Game</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="https://www.captainside.com" target="_blank" class="nav-cta">▶ Watch CaptainSide</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">What We Believe</div>
+    <h1 class="hero-title">
+      <span class="w">Every Game</span><br>
+      <span class="y">Deserves</span><br>
+      <span class="w">To Be</span><br>
+      <span class="p">Seen</span>
+    </h1>
+    <div class="hero-tagline">You take care of development,<br>our job is marketing.</div>
+    <p class="hero-desc">We partner with developers worldwide to bring bold, genre-defining games to billions of players. Your vision, our platform. Let's ship something legendary.</p>
+    <div class="hero-btns">
+      <a href="#marketing" class="btn-yellow">🎯 Market Your Game</a>
+      <a href="https://www.captainside.com" target="_blank" class="btn-purple">🌐 Explore Platform</a>
+    </div>
+  </div>
+  <div class="hero-game-card">
+    <div class="card-header">
+      DOES YOUR GAME HAVE
+      <div id="status-dot"></div>
+    </div>
+    <div class="game-row" onclick="toggleCheck(this)">
+      <div class="game-icon" style="background:#f3e0ff">❤️</div>
+      <div class="game-name">Love</div>
+      <div class="game-check"></div>
+    </div>
+    <div class="game-row" onclick="toggleCheck(this)">
+      <div class="game-icon" style="background:#fff8d0">🔥</div>
+      <div class="game-name">Passion</div>
+      <div class="game-check"></div>
+    </div>
+    <div class="game-row" onclick="toggleCheck(this)">
+      <div class="game-icon" style="background:#e0f7ff">✨</div>
+      <div class="game-name">Vision</div>
+      <div class="game-check"></div>
+    </div>
+    <div id="submit-now" style="display:none; margin-top:16px;">
+      <a href="https://forms.google.com" target="_blank" style="display:block; background:linear-gradient(135deg,#9A1FD4,#C944FF); color:#fff; text-align:center; font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px; padding:14px 20px; border-radius:12px; text-decoration:none; box-shadow:0 4px 24px rgba(201,68,255,0.5); animation:pulseBtn 1.2s ease-in-out infinite;">SUBMIT NOW</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat-item"><div class="stat-num">2B+</div><div class="stat-label">Downloads</div></div>
+  <div class="stat-item"><div class="stat-num">180+</div><div class="stat-label">Games Published</div></div>
+  <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Partner Studios</div></div>
+  <div class="stat-item"><div class="stat-num">#1</div><div class="stat-label">Mobile Publisher</div></div>
+</div>
+
+<!-- PLATFORM -->
+<section class="platform" id="platform">
+  <div class="platform-inner">
+    <div class="platform-header reveal">
+      <div>
+        <div class="eyebrow">Our Platform</div>
+        <h2 class="section-title">Everything You Need<br>To Go <span class="y">Global</span></h2>
+        <p class="section-desc">CaptainSide's publishing platform gives you the tools, data, and expertise to take your game from prototype to the top charts.</p>
+      </div>
+      <a href="https://www.captainside.com" target="_blank" class="btn-yellow" style="white-space:nowrap; align-self:flex-start; margin-top:8px">Explore Platform →</a>
+    </div>
+    <div class="platform-grid">
+      <div class="platform-card reveal"><div class="card-icon">📊</div><div class="card-title">Live Analytics</div><div class="card-desc">Real-time dashboards tracking installs, retention, LTV, and revenue across every market.</div></div>
+      <div class="platform-card reveal" style="transition-delay:.1s"><div class="card-icon">🎯</div><div class="card-title">UA and Marketing</div><div class="card-desc">Our creative studio runs campaigns that convert. Battle-tested creative formats for iOS and Android.</div></div>
+      <div class="platform-card reveal" style="transition-delay:.2s"><div class="card-icon">💰</div><div class="card-title">Monetisation</div><div class="card-desc">Ads, IAP, hybrid. We tailor the monetisation stack for your game's genre and audience.</div></div>
+      <div class="platform-card reveal" style="transition-delay:.3s; opacity:0.6; pointer-events:none;"><div class="card-icon">🛠️</div><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="card-title" style="margin-bottom:0">Dev Support</div><span style="font-size:10px;font-weight:900;letter-spacing:1.5px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.5);padding:3px 8px;border-radius:4px;text-transform:uppercase">W.I.P</span></div><div class="card-desc">SDK integration, playtesting feedback, and dedicated engineering support. Coming soon.</div></div>
+      <div class="platform-card reveal" style="transition-delay:.4s"><div class="card-icon">🌍</div><div class="card-title">Content Push Around the World</div><div class="card-desc">Localisation, regional launch strategies, and app store optimisation for 150+ territories.</div></div>
+      <div class="platform-card reveal" style="transition-delay:.5s"><div class="card-icon">🤝</div><div class="card-title">Fair Deals</div><div class="card-desc">Everything is open, everything is transparent. No surprises, no hidden agendas. Just honest conversations and a clear path forward.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING CTA -->
+<section class="forms-section" id="marketing">
+  <div class="forms-inner" style="max-width:700px">
+    <div class="reveal" style="text-align:center; margin-bottom:48px;">
+      <div class="eyebrow">Work With Us</div>
+      <h2 class="section-title">Ready to Get Your<br>Game <span class="y">Out There?</span></h2>
+      <p class="section-desc" style="margin:0 auto">Tell us about your game and let our UA team handle the rest. Creatives, spend, scale. We've got it covered.</p>
+    </div>
+    <div class="form-card form-card-market reveal" style="text-align:center; padding:56px 48px;">
+      <div class="form-label-tag tag-yellow" style="margin:0 auto 24px;">🎯 Marketing</div>
+      <div class="form-card-title" style="font-size:42px; margin-bottom:14px;">Want to Market<br>Your Game?</div>
+      <div class="form-card-desc" style="max-width:420px; margin:0 auto 36px;">Fill in a quick form and our team will reach out within 72 hours. No fluff, just results.</div>
+      <a href="https://forms.google.com" target="_blank" class="submit-btn submit-yellow" style="display:inline-flex; width:auto; font-size:17px; padding:16px 40px; text-decoration:none; border-radius:12px; box-shadow:0 6px 28px rgba(255,214,0,0.4);">
+        Fill in the Form →
+      </a>
+      <p style="margin-top:18px; font-size:13px; color:var(--gray);">Takes less than 2 minutes. We review every submission.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="reveal">
+      <div class="eyebrow">How We Work</div>
+      <h2 class="section-title">From Prototype<br>To <span class="p">Top Charts</span></h2>
+      <p class="section-desc">A clear, developer-first process that gets your game in front of billions of players fast.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div><div class="step-title">Submit Your Game</div><div class="step-desc">Share your prototype or build. We review within 72 hours. No gatekeeping, just genuine feedback.</div></div></div>
+        <div class="step"><div class="step-num">02</div><div><div class="step-title">Test and Validate Together</div><div class="step-desc">We sit down together, talk through what will work for your game, and run focused tests to find the right approach before spending big.</div></div></div>
+        <div class="step"><div class="step-num">03</div><div><div class="step-title">Scale Together</div><div class="step-desc">Proven metrics? We pour fuel on it. UA, creative production, and store campaigns all covered.</div></div></div>
+        <div class="step"><div class="step-num">04</div><div><div class="step-title">Grow Revenue</div><div class="step-desc">Live-ops, seasonal updates, and monetisation tuning keep your game's revenue growing long-term.</div></div></div>
+      </div>
+    </div>
+    <div class="dashboard reveal">
+      <div class="dash-badge">⚡ Live Dashboard</div>
+      <div class="dash-title">Your Game, Our Engine</div>
+      <div class="dash-sub">Real metrics from a CaptainSide partner launch</div>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-val">48M</div><div class="metric-lbl">Day 1 Installs</div></div>
+        <div class="metric"><div class="metric-val">D30: 22%</div><div class="metric-lbl">Retention</div></div>
+        <div class="metric"><div class="metric-val">$4.10</div><div class="metric-lbl">ARPDAU</div></div>
+        <div class="metric"><div class="metric-val">3.8×</div><div class="metric-lbl">ROAS</div></div>
+        <div class="metric metric-full"><div class="metric-val" style="font-size:26px;color:var(--white)">#1 Casual • 42 Countries</div><div class="metric-lbl">Chart Position at Launch</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="about">
+  <div class="test-inner">
+    <div class="reveal" style="text-align:center; margin-bottom:8px;">
+      <div class="eyebrow">Partner Studios</div>
+      <h2 class="section-title">Developers <span class="p">Love Us</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="quote">CaptainSide transformed how we approach publishing. Their team brings real expertise and genuine care for your game's success.</div>
+        <div class="author"><div class="avatar" style="background:rgba(201,68,255,0.15);color:var(--purple)">RG</div><div><div class="author-name">Romain Ghibaudo</div><div class="author-role">Business Development Manager, MagicCraft</div></div></div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.1s">
+        <div class="stars">★★★★★</div>
+        <div class="quote">Working with CaptainSide was a game changer. They understood our vision and helped us reach players we never could have reached alone.</div>
+        <div class="author"><div class="avatar" style="background:rgba(255,214,0,0.15);color:var(--yellow)">DG</div><div><div class="author-name">Deepak Gurijala</div><div class="author-role">1312 Interactive</div></div></div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.2s">
+        <div class="stars">★★★★★</div>
+        <div class="quote">Fair deal, brilliant team, and we kept our IP. CaptainSide is the publisher every indie developer deserves.</div>
+        <div class="author"><div class="avatar" style="background:rgba(201,68,255,0.1);color:var(--purple)">CS</div><div><div class="author-name">Partner Studio</div><div class="author-role">CaptainSide Publisher Network</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band reveal">
+  <div class="cta-eyebrow">Ready to ship?</div>
+  <h2 class="cta-title">You Build It,<br>We'll Market It.</h2>
+  <div class="cta-sub">You take care of development, our job is marketing.</div>
+  <p class="cta-desc">Join 60+ studios already with CaptainSide. Submit your game today. We review every submission within 72 hours.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <a href="#marketing" class="btn-dark">🎯 Market Your Game</a>
+    <a href="https://www.captainside.com" target="_blank" class="btn-dark" style="background:#6c00bb;color:#fff">🌐 Visit Platform</a>
+  </div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <img src="/mnt/user-data/uploads/cslogo_black_bg.jpg" alt="Logo" style="width:36px;height:36px;border-radius:8px;object-fit:cover">
+          <div class="footer-brand-name">Captain Side</div>
+        </div>
+        <div class="footer-brand-tag">You take care of development, our job is marketing. Games that the world's players didn't know they needed.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <ul class="footer-links">
+          <li><a href="https://www.captainside.com" target="_blank">captainside.com ↗</a></li>
+          <li><a href="#">Analytics</a></li>
+          <li><a href="#">UA & Creative</a></li>
+          <li><a href="#">Monetisation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Work With Us</div>
+        <ul class="footer-links">
+          <li><a href="#marketing">Market Your Game</a></li>
+          <li><a href="#publishing">Publish Your Game</a></li>
+          <li><a href="#">Partner Stories</a></li>
+          <li><a href="#">Revenue Deals</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About CaptainSide</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="captainside-blog.html">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 CaptainSide. All rights reserved.</div>
+      <div class="footer-copy">Privacy Policy · Terms of Service</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleCheck(row) {
+    const c = row.querySelector('.game-check');
+    c.classList.toggle('checked');
+    c.textContent = c.classList.contains('checked') ? '✓' : '';
+    updateCardStatus();
+  }
+
+  function updateCardStatus() {
+    const checked = document.querySelectorAll('.hero-game-card .game-check.checked').length;
+    const dot = document.getElementById('status-dot');
+    const submitNow = document.getElementById('submit-now');
+
+    if (checked === 0) {
+      dot.style.background = '#ff3b3b';
+      dot.style.boxShadow = '0 0 6px rgba(255,59,59,0.7)';
+      submitNow.style.display = 'none';
+    } else if (checked === 1) {
+      dot.style.background = '#FFD600';
+      dot.style.boxShadow = '0 0 8px rgba(255,214,0,0.8)';
+      submitNow.style.display = 'none';
+    } else if (checked === 2) {
+      dot.style.background = '#22c55e';
+      dot.style.boxShadow = '0 0 8px rgba(34,197,94,0.8)';
+      submitNow.style.display = 'none';
+    } else if (checked === 3) {
+      dot.style.background = '#22c55e';
+      dot.style.boxShadow = '0 0 8px rgba(34,197,94,0.8)';
+      submitNow.style.display = 'block';
+    }
+  }
+
+  // init dot on load
+  updateCardStatus();
+
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }));
+</script>
+</body>
+</html>

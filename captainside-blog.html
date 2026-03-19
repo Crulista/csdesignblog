@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaptainSide Blog — Game Marketing Insights</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --yellow: #FFD600;
+    --purple: #C944FF;
+    --purple-dark: #9A1FD4;
+    --navy: #000000;
+    --navy2: #0a000f;
+    --navy3: #050008;
+    --white: #FFFFFF;
+    --gray: #b8a8c8;
+    --gray2: #7a6a8a;
+    --border: rgba(201,68,255,0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: #000; color: var(--white); overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 20%, rgba(201,68,255,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 70%, rgba(153,31,212,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 50% 50%, rgba(201,68,255,0.03) 0%, transparent 70%);
+  }
+  body > * { position: relative; z-index: 1; }
+  a { text-decoration: none; color: inherit; }
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,0,12,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,68,255,0.18);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 32px; height: 60px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--white); letter-spacing: 2px; }
+  .nav-logo-sub { font-size: 8px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase; margin-top: -2px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { font-weight: 600; font-size: 13px; color: rgba(255,255,255,0.6); padding: 7px 14px; border-radius: 6px; transition: color 0.18s, background 0.18s; }
+  .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+  .nav-links a.active { color: var(--white); }
+  .nav-cta {
+    background: var(--yellow) !important;
+    color: #000 !important;
+    border-radius: 20px !important;
+    padding: 8px 18px !important;
+    font-weight: 900 !important;
+    font-size: 13px !important;
+    box-shadow: 0 0 16px rgba(255,214,0,0.3);
+    transition: box-shadow 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { box-shadow: 0 0 28px rgba(255,214,0,0.5) !important; transform: translateY(-1px); }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    padding: 16px 36px;
+    background: #050008;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px; font-weight: 700;
+    color: var(--gray2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .breadcrumb a { color: var(--gray2); transition: color 0.18s; }
+  .breadcrumb a:hover { color: var(--purple); }
+  .breadcrumb .sep { opacity: 0.4; }
+  .breadcrumb .current { color: var(--gray); }
+
+  /* HERO ARTICLE */
+  .hero-article {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-article-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,68,255,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(255,214,0,0.04) 0%, transparent 60%);
+  }
+  .hero-article-inner {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+    padding: 72px 36px;
+  }
+  .hero-tags { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; padding: 4px 12px;
+    border-radius: 4px; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .tag:hover { opacity: 0.8; }
+  .tag-purple { background: rgba(201,68,255,0.2); color: var(--purple); border: 1px solid rgba(201,68,255,0.4); }
+  .tag-yellow { background: rgba(255,214,0,0.15); color: var(--yellow); border: 1px solid rgba(255,214,0,0.35); }
+  .tag-white { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.12); }
+  .tag-green { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+
+  .hero-article-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 900; line-height: 1.02;
+    color: var(--white); margin-bottom: 16px;
+    cursor: pointer; transition: color 0.2s;
+  }
+  .hero-article-title:hover { color: var(--yellow); }
+  .hero-article-desc {
+    font-size: 16px; color: var(--gray);
+    line-height: 1.65; margin-bottom: 24px;
+    max-width: 480px;
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; color: var(--gray2);
+    flex-wrap: wrap;
+  }
+  .author-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; flex-shrink: 0;
+  }
+  .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gray2); }
+  .read-time { color: var(--gray2); }
+
+  .hero-article-img {
+    border-radius: 16px; overflow: hidden;
+    aspect-ratio: 16/10;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,68,255,0.2);
+  }
+  .hero-article-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    background: linear-gradient(135deg, #18002A, #2d0045);
+  }
+
+  /* MAIN LAYOUT */
+  .main-layout {
+    max-width: 1200px; margin: 0 auto;
+    padding: 60px 36px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--purple); letter-spacing: 3px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: ''; width: 3px; height: 16px;
+    background: var(--purple); border-radius: 2px;
+  }
+  .view-all {
+    font-size: 13px; font-weight: 700; color: var(--gray2);
+    letter-spacing: 0.5px; transition: color 0.18s;
+  }
+  .view-all:hover { color: var(--yellow); }
+
+  /* ARTICLE CARDS GRID */
+  .articles-grid { display: flex; flex-direction: column; gap: 0; }
+
+  .article-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 8px;
+  }
+  .article-card:hover .article-card-title { color: var(--yellow); }
+  .article-card:last-child { border-bottom: none; }
+
+  .article-card-img {
+    border-radius: 10px; overflow: hidden;
+    aspect-ratio: 16/10;
+    flex-shrink: 0;
+  }
+  .article-card-img .img-placeholder { font-size: 32px; border-radius: 10px; }
+
+  .article-card-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .article-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .article-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900; line-height: 1.1;
+    color: var(--white); transition: color 0.2s;
+  }
+  .article-card-desc { font-size: 14px; color: var(--gray); line-height: 1.55; }
+  .article-card-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--gray2); margin-top: 4px; }
+
+  /* FEATURED ROW — big 2-col */
+  .featured-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-bottom: 0;
+  }
+
+  .featured-card {
+    border-radius: 16px; overflow: hidden;
+    background: #0a000f;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .featured-card:hover { transform: translateY(-4px); border-color: rgba(201,68,255,0.35); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+  .featured-card:hover .featured-card-title { color: var(--yellow); }
+
+  .featured-card-img { aspect-ratio: 16/9; overflow: hidden; }
+  .featured-card-img .img-placeholder { font-size: 48px; }
+  .featured-card-body { padding: 20px 22px 24px; }
+  .featured-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900; line-height: 1.1;
+    color: var(--white); margin: 10px 0 8px;
+    transition: color 0.2s;
+  }
+  .featured-card-desc { font-size: 13px; color: var(--gray); line-height: 1.55; margin-bottom: 14px; }
+  .featured-card-meta { font-size: 12px; color: var(--gray2); display: flex; gap: 8px; align-items: center; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 36px; }
+
+  /* Search */
+  .search-box {
+    background: #0a000f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus-within { border-color: rgba(201,68,255,0.4); }
+  .search-icon { font-size: 16px; opacity: 0.5; }
+  .search-box input {
+    background: none; border: none; outline: none;
+    color: var(--white); font-size: 14px; font-family: 'Barlow', sans-serif;
+    width: 100%;
+  }
+  .search-box input::placeholder { color: var(--gray2); }
+
+  /* Sidebar section */
+  .sidebar-section {
+    background: #0a000f;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .sidebar-section-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--purple); letter-spacing: 3px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sidebar-section-header::before {
+    content: ''; width: 3px; height: 14px;
+    background: var(--purple); border-radius: 2px;
+  }
+
+  /* Categories */
+  .category-list { padding: 8px 0; }
+  .category-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 20px; cursor: pointer;
+    transition: background 0.15s;
+    font-size: 14px; color: var(--gray);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .category-item:last-child { border-bottom: none; }
+  .category-item:hover { background: rgba(201,68,255,0.06); color: var(--white); }
+  .category-item.active { color: var(--yellow); }
+  .category-count {
+    font-size: 11px; font-weight: 700;
+    background: rgba(201,68,255,0.15);
+    color: var(--purple); padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .category-item.active .category-count { background: rgba(255,214,0,0.15); color: var(--yellow); }
+
+  /* Popular posts */
+  .popular-list { padding: 4px 0; }
+  .popular-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 20px; cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+  }
+  .popular-item:last-child { border-bottom: none; }
+  .popular-item:hover { background: rgba(201,68,255,0.06); }
+  .popular-item:hover .popular-title { color: var(--yellow); }
+  .popular-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--purple);
+    opacity: 0.3; line-height: 1; flex-shrink: 0;
+    min-width: 28px;
+  }
+  .popular-item:hover .popular-num { opacity: 1; }
+  .popular-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--white); line-height: 1.2;
+    margin-bottom: 4px; transition: color 0.2s;
+  }
+  .popular-meta { font-size: 11px; color: var(--gray2); }
+
+  /* Tags cloud */
+  .tags-cloud { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Newsletter */
+  .newsletter-box {
+    background: linear-gradient(135deg, rgba(201,68,255,0.12), rgba(255,214,0,0.06));
+    border: 1px solid rgba(201,68,255,0.25);
+    border-radius: 14px; padding: 28px 24px;
+    text-align: center;
+  }
+  .newsletter-icon { font-size: 32px; margin-bottom: 12px; }
+  .newsletter-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900; color: var(--white); margin-bottom: 8px;
+  }
+  .newsletter-desc { font-size: 13px; color: var(--gray); line-height: 1.5; margin-bottom: 20px; }
+  .newsletter-input-row { display: flex; flex-direction: column; gap: 10px; }
+  .newsletter-input {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 11px 14px;
+    color: var(--white); font-size: 13px; font-family: 'Barlow', sans-serif;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+  .newsletter-input:focus { border-color: var(--purple); }
+  .newsletter-btn {
+    background: var(--yellow); color: var(--navy);
+    font-weight: 900; font-size: 14px; font-family: 'Barlow', sans-serif;
+    padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 18px rgba(255,214,0,0.3);
+  }
+  .newsletter-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,214,0,0.45); }
+
+  /* FULL ARTICLE VIEW (hidden by default) */
+  .article-view {
+    display: none;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 36px 80px;
+  }
+  .article-view.active { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: start; }
+
+  .article-back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; color: var(--gray2);
+    letter-spacing: 0.5px; cursor: pointer;
+    padding: 20px 0 32px;
+    transition: color 0.18s;
+  }
+  .article-back:hover { color: var(--yellow); }
+
+  .article-hero-img {
+    border-radius: 16px; overflow: hidden;
+    margin-bottom: 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .article-hero-img .img-placeholder { font-size: 80px; height: 360px; border-radius: 16px; }
+
+  .article-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 900; line-height: 1.02;
+    color: var(--white); margin: 20px 0 16px;
+  }
+  .article-subtitle {
+    font-size: 18px; color: var(--gray);
+    line-height: 1.6; margin-bottom: 24px;
+  }
+  .article-author-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 20px 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); margin-bottom: 36px;
+  }
+  .author-info-name { font-size: 14px; font-weight: 700; color: var(--white); }
+  .author-info-meta { font-size: 12px; color: var(--gray2); margin-top: 2px; }
+
+  .article-body { font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.75; }
+  .article-body h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px; font-weight: 900; color: var(--white);
+    margin: 40px 0 16px; line-height: 1.1;
+  }
+  .article-body p { margin-bottom: 20px; }
+  .article-body strong { color: var(--white); font-weight: 700; }
+  .article-body .highlight {
+    background: rgba(201,68,255,0.1); border-left: 3px solid var(--purple);
+    padding: 16px 20px; border-radius: 0 8px 8px 0;
+    margin: 28px 0; color: var(--gray);
+    font-style: italic; font-size: 15px;
+  }
+
+  /* PAGINATION */
+  .pagination {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 48px 0 0;
+  }
+  .page-btn {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: all 0.18s;
+    background: var(--navy2); border: 1px solid var(--border); color: var(--gray);
+  }
+  .page-btn:hover { border-color: rgba(201,68,255,0.4); color: var(--white); }
+  .page-btn.active { background: var(--purple); border-color: var(--purple); color: var(--white); }
+  .page-btn.arrow { color: var(--gray2); }
+
+  /* FOOTER */
+  footer {
+    background: #000; padding: 48px 36px 28px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 28px; }
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--yellow); letter-spacing: 2px; }
+  .footer-tagline { font-size: 13px; color: var(--gray2); margin-top: 4px; }
+  .footer-links-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links-row a { font-size: 13px; font-weight: 600; color: var(--gray2); transition: color 0.18s; }
+  .footer-links-row a:hover { color: var(--purple); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 0 20px; }
+    .nav-links li:not(:last-child) { display: none; }
+    .hero-article-inner { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px; }
+    .main-layout, .article-view.active { grid-template-columns: 1fr; padding: 40px 20px; }
+    .sidebar { display: none; }
+    .featured-row { grid-template-columns: 1fr; }
+    .article-card { grid-template-columns: 1fr; }
+    .article-card-img { aspect-ratio: 16/7; }
+    .breadcrumb { padding: 12px 20px; }
+    footer { padding: 40px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showBlog()">
+    <img src="/mnt/user-data/uploads/cslogo_black_bg.jpg" alt="CaptainSide">
+    <div>
+      <div class="nav-logo-text">Captain Side</div>
+      <div class="nav-logo-sub">Let's Ship</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="captainside.html">Home</a></li>
+    <li><a href="#" class="active">Blog</a></li>
+    <li><a href="captainside.html#marketing">Market Your Game</a></li>
+    <li><a href="captainside.html#about">About Us</a></li>
+    <li><a href="https://www.captainside.com" target="_blank" class="nav-cta">▶ Watch CaptainSide</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb" id="breadcrumb">
+  <a href="#">Home</a>
+  <span class="sep">›</span>
+  <span class="current">Blog</span>
+</div>
+
+<!-- ═══════════════════ BLOG INDEX ═══════════════════ -->
+<div id="blog-index">
+
+  <!-- HERO FEATURED ARTICLE -->
+  <div class="hero-article">
+    <div class="hero-article-bg"></div>
+    <div class="hero-article-inner">
+      <div>
+        <div class="hero-tags">
+          <span class="tag tag-purple">Marketing</span>
+          <span class="tag tag-yellow">Featured</span>
+        </div>
+        <h1 class="hero-article-title" onclick="openArticle('ua')">
+          Why Your UA Strategy Is Failing (And How to Fix It in 30 Days)
+        </h1>
+        <p class="hero-article-desc">Most studios burn budget on user acquisition without a clear creative strategy. We break down the exact framework CaptainSide uses to turn failing campaigns into top-chart launches.</p>
+        <div class="article-meta">
+          <div class="author-avatar" style="background:rgba(201,68,255,0.2);color:var(--purple)">CS</div>
+          <span>CaptainSide Team</span>
+          <div class="meta-dot"></div>
+          <span>March 17, 2026</span>
+          <div class="meta-dot"></div>
+          <span class="read-time">8 min read</span>
+        </div>
+      </div>
+      <div class="hero-article-img" onclick="openArticle('ua')" style="cursor:pointer">
+        <div class="img-placeholder">📈</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- LEFT: ARTICLES -->
+    <div>
+
+      <!-- LATEST ARTICLES -->
+      <div class="section-header">
+        <div class="section-label">Latest Articles</div>
+        <a href="#" class="view-all">View all →</a>
+      </div>
+
+      <div class="articles-grid">
+
+        <div class="article-card" onclick="openArticle('cpi')">
+          <div class="article-card-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#0d1a2e,#0d3040)">🎯</div>
+          </div>
+          <div class="article-card-body">
+            <div class="article-card-tags">
+              <span class="tag tag-yellow" style="font-size:10px;padding:3px 9px">CPI</span>
+              <span class="tag tag-white" style="font-size:10px;padding:3px 9px">Analytics</span>
+            </div>
+            <div class="article-card-title">What a Good CPI Actually Looks Like in 2026</div>
+            <div class="article-card-desc">Benchmarks shift every year. Here's what CaptainSide is seeing across genres right now and what you should be aiming for.</div>
+            <div class="article-card-meta">
+              <span>CaptainSide Team</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>Mar 14, 2026</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>5 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-card" onclick="openArticle('creative')">
+          <div class="article-card-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#1a0030,#2d0050)">✨</div>
+          </div>
+          <div class="article-card-body">
+            <div class="article-card-tags">
+              <span class="tag tag-purple" style="font-size:10px;padding:3px 9px">Creatives</span>
+              <span class="tag tag-green" style="font-size:10px;padding:3px 9px">Case Study</span>
+            </div>
+            <div class="article-card-title">The 3 Creative Formats That Are Converting Right Now</div>
+            <div class="article-card-desc">Gameplay loops, UGC-style, and "fail ads" are dominating our top campaigns. We show you why — with real data.</div>
+            <div class="article-card-meta">
+              <span>CaptainSide Team</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>Mar 10, 2026</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>6 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-card" onclick="openArticle('retention')">
+          <div class="article-card-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#0a1a10,#0a2e1a)">🔄</div>
+          </div>
+          <div class="article-card-body">
+            <div class="article-card-tags">
+              <span class="tag tag-yellow" style="font-size:10px;padding:3px 9px">Retention</span>
+              <span class="tag tag-white" style="font-size:10px;padding:3px 9px">Live Ops</span>
+            </div>
+            <div class="article-card-title">Retention Is Your Real Metric. Here's How to Fix It Early</div>
+            <div class="article-card-desc">D1, D7, D30 — what these numbers mean for your publishing deal, and the early design decisions that make all the difference.</div>
+            <div class="article-card-meta">
+              <span>CaptainSide Team</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>Mar 5, 2026</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>7 min read</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FEATURED ROW -->
+      <div class="section-header" style="margin-top:52px">
+        <div class="section-label">From The Team</div>
+      </div>
+      <div class="featured-row">
+        <div class="featured-card" onclick="openArticle('softlaunch')">
+          <div class="featured-card-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#1a1000,#3a2800)">🚀</div>
+          </div>
+          <div class="featured-card-body">
+            <div><span class="tag tag-purple" style="font-size:10px;padding:3px 9px">Strategy</span></div>
+            <div class="featured-card-title">How to Nail Your Soft Launch</div>
+            <div class="featured-card-desc">The markets to test in, the metrics to hit, and when to actually pull the trigger on a global rollout.</div>
+            <div class="featured-card-meta">
+              <span>Mar 1, 2026</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>4 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-card" onclick="openArticle('store')">
+          <div class="featured-card-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#001a1a,#003030)">⭐</div>
+          </div>
+          <div class="featured-card-body">
+            <div><span class="tag tag-yellow" style="font-size:10px;padding:3px 9px">ASO</span></div>
+            <div class="featured-card-title">App Store Optimisation That Actually Works</div>
+            <div class="featured-card-desc">Your icon, screenshots, and short description are your first ad. Here's how to make them count.</div>
+            <div class="featured-card-meta">
+              <span>Feb 24, 2026</span>
+              <div class="meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--gray2)"></div>
+              <span>5 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <div class="page-btn arrow">‹</div>
+        <div class="page-btn active">1</div>
+        <div class="page-btn">2</div>
+        <div class="page-btn">3</div>
+        <div class="page-btn" style="width:auto;padding:0 12px">...</div>
+        <div class="page-btn">8</div>
+        <div class="page-btn arrow">›</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Search -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search articles...">
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">Categories</div>
+        <div class="category-list">
+          <div class="category-item active">All Articles <span class="category-count">24</span></div>
+          <div class="category-item">Marketing <span class="category-count">9</span></div>
+          <div class="category-item">Analytics <span class="category-count">6</span></div>
+          <div class="category-item">Creatives <span class="category-count">4</span></div>
+          <div class="category-item">Strategy <span class="category-count">3</span></div>
+          <div class="category-item">Live Ops <span class="category-count">2</span></div>
+        </div>
+      </div>
+
+      <!-- Popular -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">Most Read</div>
+        <div class="popular-list">
+          <div class="popular-item" onclick="openArticle('ua')">
+            <div class="popular-num">01</div>
+            <div>
+              <div class="popular-title">Why Your UA Strategy Is Failing</div>
+              <div class="popular-meta">8 min read · 4.2k views</div>
+            </div>
+          </div>
+          <div class="popular-item" onclick="openArticle('cpi')">
+            <div class="popular-num">02</div>
+            <div>
+              <div class="popular-title">What a Good CPI Looks Like in 2026</div>
+              <div class="popular-meta">5 min read · 3.8k views</div>
+            </div>
+          </div>
+          <div class="popular-item" onclick="openArticle('creative')">
+            <div class="popular-num">03</div>
+            <div>
+              <div class="popular-title">3 Creative Formats Converting Right Now</div>
+              <div class="popular-meta">6 min read · 3.1k views</div>
+            </div>
+          </div>
+          <div class="popular-item" onclick="openArticle('store')">
+            <div class="popular-num">04</div>
+            <div>
+              <div class="popular-title">App Store Optimisation That Works</div>
+              <div class="popular-meta">5 min read · 2.7k views</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">Tags</div>
+        <div class="tags-cloud">
+          <span class="tag tag-purple" style="cursor:pointer">UA</span>
+          <span class="tag tag-yellow" style="cursor:pointer">CPI</span>
+          <span class="tag tag-white" style="cursor:pointer">Creatives</span>
+          <span class="tag tag-purple" style="cursor:pointer">Retention</span>
+          <span class="tag tag-white" style="cursor:pointer">ASO</span>
+          <span class="tag tag-green" style="cursor:pointer">Case Study</span>
+          <span class="tag tag-yellow" style="cursor:pointer">Soft Launch</span>
+          <span class="tag tag-white" style="cursor:pointer">Live Ops</span>
+          <span class="tag tag-purple" style="cursor:pointer">Analytics</span>
+          <span class="tag tag-white" style="cursor:pointer">ROAS</span>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="newsletter-box">
+        <div class="newsletter-icon">📬</div>
+        <div class="newsletter-title">Stay in the Loop</div>
+        <div class="newsletter-desc">Get the latest marketing insights from CaptainSide straight to your inbox. No spam, ever.</div>
+        <div class="newsletter-input-row">
+          <input class="newsletter-input" type="email" placeholder="your@email.com">
+          <button class="newsletter-btn">Subscribe →</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ═══════════════════ ARTICLE VIEW ═══════════════════ -->
+<div id="article-view" class="article-view">
+
+  <div>
+    <div class="article-back" onclick="showBlog()">← Back to Blog</div>
+
+    <div id="article-content">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <!-- Sidebar reused -->
+  <aside class="sidebar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search articles...">
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-header">Categories</div>
+      <div class="category-list">
+        <div class="category-item active">All Articles <span class="category-count">24</span></div>
+        <div class="category-item">Marketing <span class="category-count">9</span></div>
+        <div class="category-item">Analytics <span class="category-count">6</span></div>
+        <div class="category-item">Creatives <span class="category-count">4</span></div>
+        <div class="category-item">Strategy <span class="category-count">3</span></div>
+        <div class="category-item">Live Ops <span class="category-count">2</span></div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-header">Most Read</div>
+      <div class="popular-list">
+        <div class="popular-item" onclick="openArticle('ua')"><div class="popular-num">01</div><div><div class="popular-title">Why Your UA Strategy Is Failing</div><div class="popular-meta">8 min read · 4.2k views</div></div></div>
+        <div class="popular-item" onclick="openArticle('cpi')"><div class="popular-num">02</div><div><div class="popular-title">What a Good CPI Looks Like in 2026</div><div class="popular-meta">5 min read · 3.8k views</div></div></div>
+        <div class="popular-item" onclick="openArticle('creative')"><div class="popular-num">03</div><div><div class="popular-title">3 Creative Formats Converting Right Now</div><div class="popular-meta">6 min read · 3.1k views</div></div></div>
+      </div>
+    </div>
+    <div class="newsletter-box">
+      <div class="newsletter-icon">📬</div>
+      <div class="newsletter-title">Stay in the Loop</div>
+      <div class="newsletter-desc">Get the latest marketing insights straight to your inbox.</div>
+      <div class="newsletter-input-row">
+        <input class="newsletter-input" type="email" placeholder="your@email.com">
+        <button class="newsletter-btn">Subscribe →</button>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-row">
+      <div>
+        <div class="footer-brand">Captain Side</div>
+        <div class="footer-tagline">You take care of development, our job is marketing.</div>
+      </div>
+      <div class="footer-links-row">
+        <a href="captainside.html">Home</a>
+        <a href="#">Blog</a>
+        <a href="https://www.captainside.com" target="_blank">Platform</a>
+        <a href="captainside.html#about">About Us</a>
+        <a href="captainside.html#marketing">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 CaptainSide. All rights reserved.</div>
+      <div class="footer-copy">Privacy Policy · Terms of Service</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const articles = {
+  ua: {
+    tags: ['Marketing', 'Featured'],
+    tagTypes: ['tag-purple', 'tag-yellow'],
+    title: 'Why Your UA Strategy Is Failing (And How to Fix It in 30 Days)',
+    subtitle: 'Most studios burn budget on user acquisition without a clear creative strategy. We break down the exact framework CaptainSide uses to turn failing campaigns into top-chart launches.',
+    author: 'CaptainSide Team',
+    authorInitials: 'CS',
+    authorColor: 'rgba(201,68,255,0.2)',
+    authorTextColor: 'var(--purple)',
+    date: 'March 17, 2026',
+    readTime: '8 min read',
+    icon: '📈',
+    iconBg: 'linear-gradient(135deg,#0a0a1e,#18002A)',
+    body: `
+      <h2>The Problem Nobody Talks About</h2>
+      <p>Every week we talk to developers who are spending thousands on UA and seeing next to nothing in return. The creative is there. The budget is there. But the strategy? That's where things fall apart.</p>
+      <p>The truth is, <strong>user acquisition is not a spend problem. It's a creative iteration problem.</strong> If you're not testing at least 5 new creatives per week, you're not really doing UA — you're just burning money and hoping.</p>
+      <div class="highlight">The studios that scale consistently aren't spending more. They're testing faster and cutting losers quicker.</div>
+      <h2>The 3 Pillars of a UA Strategy That Works</h2>
+      <p>At CaptainSide, we've refined our approach across 180+ published titles. It comes down to three things: <strong>creative volume, ruthless testing, and reading the data without ego.</strong></p>
+      <p>Most developers fall in love with their best-looking creative. That's the wrong approach. Your players don't care how polished an ad looks — they care whether it hooks them in the first 2 seconds.</p>
+      <h2>What to Do This Week</h2>
+      <p>Start by auditing your current best-performing creative. Ask yourself: does it show the core gameplay loop within the first 3 seconds? Is there an immediate emotional hook — curiosity, satisfaction, or mild frustration? If the answer is no, that creative needs to be rebuilt, not optimised.</p>
+      <p>Then set a weekly creative output target. Even a small studio should be producing 3 to 5 new ad variants per week. They don't need to be expensive — low-fi, gameplay-capture ads often outperform polished studio-produced ones by a wide margin.</p>
+    `
+  },
+  cpi: {
+    tags: ['CPI', 'Analytics'],
+    tagTypes: ['tag-yellow', 'tag-white'],
+    title: 'What a Good CPI Actually Looks Like in 2026',
+    subtitle: 'Benchmarks shift every year. Here\'s what CaptainSide is seeing across genres right now and what you should be aiming for.',
+    author: 'CaptainSide Team',
+    authorInitials: 'CS',
+    authorColor: 'rgba(255,214,0,0.15)',
+    authorTextColor: 'var(--yellow)',
+    date: 'March 14, 2026',
+    readTime: '5 min read',
+    icon: '🎯',
+    iconBg: 'linear-gradient(135deg,#0d1a2e,#0d3040)',
+    body: `
+      <h2>CPI in 2026: A Snapshot</h2>
+      <p>Cost per install has shifted significantly over the last two years. Privacy changes, platform algorithm updates, and a more saturated market have pushed CPIs up across most casual genres. Understanding where your game fits is the first step to knowing whether your campaign is healthy.</p>
+      <p>Based on our data across active campaigns, here's what we're seeing right now for <strong>target CPIs by genre:</strong></p>
+      <div class="highlight">Hyper-casual: $0.30–$0.70 · Casual: $0.80–$1.80 · Mid-core: $2.00–$4.50 · Action RPG: $3.00–$7.00</div>
+      <h2>CPI Is Only Half the Story</h2>
+      <p>A low CPI looks great on paper, but if your D1 retention is under 25%, you're acquiring users who are leaving immediately. The real metric to optimise for is ROAS at D7 and D30 — and that depends just as much on the game's design as it does on the marketing.</p>
+      <p>That's exactly why at CaptainSide, the moment we start working with a developer, we look at both the game loop and the acquisition funnel together. <strong>You can't fix one without understanding the other.</strong></p>
+    `
+  },
+  creative: {
+    tags: ['Creatives', 'Case Study'],
+    tagTypes: ['tag-purple', 'tag-green'],
+    title: 'The 3 Creative Formats That Are Converting Right Now',
+    subtitle: 'Gameplay loops, UGC-style, and "fail ads" are dominating our top campaigns. We show you why — with real data.',
+    author: 'CaptainSide Team',
+    authorInitials: 'CS',
+    authorColor: 'rgba(201,68,255,0.2)',
+    authorTextColor: 'var(--purple)',
+    date: 'March 10, 2026',
+    readTime: '6 min read',
+    icon: '✨',
+    iconBg: 'linear-gradient(135deg,#1a0030,#2d0050)',
+    body: `
+      <h2>Format 1: The Pure Gameplay Loop</h2>
+      <p>No voiceover, no text overlay, no clever editing. Just the core satisfying action of your game, on a loop, for 15 seconds. These ads feel raw, but they perform because they're honest. The player knows exactly what they're getting.</p>
+      <p>Our best-performing gameplay loop ad in Q1 2026 achieved a <strong>CTR 2.4x the campaign average</strong> — produced on a phone with no post-production.</p>
+      <h2>Format 2: UGC-Style</h2>
+      <p>User-generated content style ads mimic organic social media posts. A person on camera reacting to the game, or a "hey I just found this" type of hook, outperforms polished branded ads in almost every genre we test.</p>
+      <div class="highlight">The key is the hook. The first 2 seconds determine 80% of your CPM efficiency. Nail those two seconds and the rest of the creative can breathe.</div>
+      <h2>Format 3: The Fail Ad</h2>
+      <p>Show the player failing at something in the game — badly — and then show the correct solution. It triggers an almost involuntary desire to play. This format works especially well for puzzle and strategy games, but we've had success adapting it for action titles too.</p>
+    `
+  },
+  retention: {
+    tags: ['Retention', 'Live Ops'],
+    tagTypes: ['tag-yellow', 'tag-white'],
+    title: 'Retention Is Your Real Metric. Here\'s How to Fix It Early',
+    subtitle: 'D1, D7, D30 — what these numbers mean for your publishing deal, and the early design decisions that make all the difference.',
+    author: 'CaptainSide Team',
+    authorInitials: 'CS',
+    authorColor: 'rgba(34,197,94,0.15)',
+    authorTextColor: '#4ade80',
+    date: 'March 5, 2026',
+    readTime: '7 min read',
+    icon: '🔄',
+    iconBg: 'linear-gradient(135deg,#0a1a10,#0a2e1a)',
+    body: `
+      <h2>Why Retention Defines Your Deal</h2>
+      <p>When we evaluate a game at CaptainSide, the first thing we look at after the core loop is the retention curve. Not because it's the most exciting metric — but because it tells us everything about whether we can profitably scale UA spend.</p>
+      <p>A game with D1 retention above 40% and D7 above 20% is one we can work with. Below that, we need to understand why before spending a single dollar on acquisition.</p>
+      <div class="highlight">Good retention isn't built in live ops. It's built in the first 2 minutes of your game. If the tutorial doesn't hook the player immediately, no amount of day-7 push notifications will save you.</div>
+      <h2>Three Design Decisions That Move Retention</h2>
+      <p>The first is <strong>immediate reward timing</strong>. Players should feel their first win within 45 seconds of opening the game. If they have to work or wait before feeling anything positive, many will drop before they ever really start.</p>
+      <p>The second is <strong>clear progression visibility</strong>. The player should always know what they're working toward — the next level, the next unlock, the next challenge. Ambiguity kills sessions.</p>
+      <p>The third is <strong>session length design</strong>. A session should feel complete at 3 minutes, rewarding at 5, and still have reasons to stay at 10. That structure is what brings players back tomorrow.</p>
+    `
+  },
+  softlaunch: {
+    tags: ['Strategy'],
+    tagTypes: ['tag-purple'],
+    title: 'How to Nail Your Soft Launch',
+    subtitle: 'The markets to test in, the metrics to hit, and when to actually pull the trigger on a global rollout.',
+    author: 'CaptainSide Team',
+    authorInitials: 'CS',
+    authorColor: 'rgba(201,68,255,0.2)',
+    authorTextColor: 'var(--purple)',
+    date: 'March 1, 2026',
+    readTime: '4 min read',
+    icon: '🚀',
+    iconBg: 'linear-gradient(135deg,#1a1000,#3a2800)',
+    body: `
+      <h2>Choosing Your Soft Launch Markets</h2>
+      <p>Soft launch is not a dress rehearsal. It's a data collection exercise. Your goal is to get statistically meaningful UA data in markets that are cost-efficient, without poisoning your ASO score in high-value markets like the US or UK before you're ready.</p>
+      <p>Our preferred soft launch markets for most genres are <strong>Canada, Australia, and the Philippines</strong>. Canada and Australia give you Western user behaviour at lower CPIs. The Philippines gives you high volume at very low cost, useful for stress-testing monetisation flows.</p>
+      <div class="highlight">Never soft launch in the US. Your app store rating, review velocity, and category rank in the US market will follow you into global launch. Protect it.</div>
+      <h2>The Metrics Threshold for Global</h2>
+      <p>Before greenlighting a global rollout, we want to see D1 retention above 35%, D7 above 18%, and a ROAS positive trajectory by D30 at a modest UA spend level. If any of those three are missing, we go back to the game — not to the marketing.</p>
+    `
+  },
+  store: {
+    tags: ['ASO'],
+    tagTypes: ['tag-yellow'],
+    title: 'App Store Optimisation That Actually Works',
+    subtitle: 'Your icon, screenshots, and short description are your first ad. Here\'s how to make them count.',
+    author: 'CaptainSide Team',
+    authorInitials: 'CS',
+    authorColor: 'rgba(255,214,0,0.15)',
+    authorTextColor: 'var(--yellow)',
+    date: 'February 24, 2026',
+    readTime: '5 min read',
+    icon: '⭐',
+    iconBg: 'linear-gradient(135deg,#001a1a,#003030)',
+    body: `
+      <h2>Your Icon Is Your First Impression</h2>
+      <p>On a search results page, your icon and your rating are the only things that exist before a player decides whether to read your description or tap away. Most developers treat the icon as branding. That's wrong. Treat it as a conversion asset.</p>
+      <p>Icons that perform well tend to have <strong>a single dominant visual element, high contrast, and a clear emotional signal</strong>. Cluttered icons with multiple characters, logos, or text consistently underperform in our A/B tests.</p>
+      <div class="highlight">We run icon A/B tests on every title before global launch. In one recent test, changing only the icon increased store conversion rate by 31% with no other changes.</div>
+      <h2>Screenshots That Sell the Experience</h2>
+      <p>Your first screenshot should show the most exciting or satisfying moment in the game — not the menu, not the title card, not a map screen. Players swipe through screenshots faster than you think. The first one has to stop the scroll.</p>
+      <p>Use short, punchy text overlays on screenshots if your genre supports it. Lead with the benefit, not the feature. "Build your empire" beats "Strategy city builder" every time.</p>
+    `
+  }
+};
+
+function openArticle(id) {
+  const a = articles[id];
+  if (!a) return;
+
+  const tagsHtml = a.tags.map((t, i) => `<span class="tag ${a.tagTypes[i]}">${t}</span>`).join('');
+
+  document.getElementById('article-content').innerHTML = `
+    <div class="hero-tags" style="padding-top:0">${tagsHtml}</div>
+    <div class="article-hero-img">
+      <div class="img-placeholder" style="background:${a.iconBg};height:360px;font-size:80px;border-radius:16px">${a.icon}</div>
+    </div>
+    <div class="article-title">${a.title}</div>
+    <div class="article-subtitle">${a.subtitle}</div>
+    <div class="article-author-row">
+      <div class="author-avatar" style="background:${a.authorColor};color:${a.authorTextColor}">${a.authorInitials}</div>
+      <div>
+        <div class="author-info-name">${a.author}</div>
+        <div class="author-info-meta">${a.date} · ${a.readTime}</div>
+      </div>
+    </div>
+    <div class="article-body">${a.body}</div>
+  `;
+
+  document.getElementById('blog-index').style.display = 'none';
+  document.getElementById('article-view').classList.add('active');
+  document.getElementById('breadcrumb').innerHTML = `
+    <a href="#" onclick="showBlog()">Home</a>
+    <span class="sep">›</span>
+    <a href="#" onclick="showBlog()">Blog</a>
+    <span class="sep">›</span>
+    <span class="current">${a.title.substring(0, 40)}...</span>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showBlog() {
+  document.getElementById('blog-index').style.display = 'block';
+  document.getElementById('article-view').classList.remove('active');
+  document.getElementById('breadcrumb').innerHTML = `
+    <a href="#">Home</a>
+    <span class="sep">›</span>
+    <span class="current">Blog</span>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

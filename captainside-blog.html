@@ -542,7 +542,7 @@
       <!-- LATEST ARTICLES -->
       <div class="section-header">
         <div class="section-label">Latest Articles</div>
-        <a href="#" class="view-all">View all →</a>
+        <a href="#" class="view-all" onclick="showAllArticles('all'); return false;">View all →</a>
       </div>
 
       <div class="articles-grid">
@@ -676,12 +676,12 @@
       <div class="sidebar-section">
         <div class="sidebar-section-header">Categories</div>
         <div class="category-list">
-          <div class="category-item active">All Articles <span class="category-count">24</span></div>
-          <div class="category-item">Marketing <span class="category-count">9</span></div>
-          <div class="category-item">Analytics <span class="category-count">6</span></div>
-          <div class="category-item">Creatives <span class="category-count">4</span></div>
-          <div class="category-item">Strategy <span class="category-count">3</span></div>
-          <div class="category-item">Live Ops <span class="category-count">2</span></div>
+          <div class="category-item active" onclick="showAllArticles('all')">All Articles <span class="category-count">24</span></div>
+          <div class="category-item" onclick="showAllArticles('marketing')">Marketing <span class="category-count">9</span></div>
+          <div class="category-item" onclick="showAllArticles('analytics')">Analytics <span class="category-count">6</span></div>
+          <div class="category-item" onclick="showAllArticles('creatives')">Creatives <span class="category-count">4</span></div>
+          <div class="category-item" onclick="showAllArticles('strategy')">Strategy <span class="category-count">3</span></div>
+          <div class="category-item" onclick="showAllArticles('liveops')">Live Ops <span class="category-count">2</span></div>
         </div>
       </div>
 
@@ -802,6 +802,51 @@
 </div>
 
 <!-- FOOTER -->
+<!-- ═══════════════════ VIEW ALL PAGE ═══════════════════ -->
+<div id="all-articles-view" style="display:none; max-width:1200px; margin:0 auto; padding:40px 36px 80px;">
+  <div style="display:flex; align-items:center; gap:16px; margin-bottom:40px; flex-wrap:wrap;">
+    <div class="article-back" onclick="showBlog()" style="padding:0; margin:0;">← Back to Blog</div>
+    <div style="height:20px; width:1px; background:rgba(255,255,255,0.1);"></div>
+    <div id="all-articles-heading" style="font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; color:var(--white);">All Articles</div>
+  </div>
+  <!-- Filter tabs -->
+  <div id="filter-tabs" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px;">
+    <button class="filter-tab active" onclick="filterArticles('all', this)">All</button>
+    <button class="filter-tab" onclick="filterArticles('marketing', this)">Marketing</button>
+    <button class="filter-tab" onclick="filterArticles('analytics', this)">Analytics</button>
+    <button class="filter-tab" onclick="filterArticles('creatives', this)">Creatives</button>
+    <button class="filter-tab" onclick="filterArticles('strategy', this)">Strategy</button>
+    <button class="filter-tab" onclick="filterArticles('liveops', this)">Live Ops</button>
+  </div>
+  <!-- Grid of all articles -->
+  <div id="all-articles-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;"></div>
+  <div id="no-results" style="display:none; text-align:center; padding:60px 0; color:var(--gray); font-size:16px;">No articles in this category yet. Check back soon.</div>
+</div>
+
+<style>
+  .filter-tab {
+    background: rgba(201,68,255,0.08); border: 1px solid rgba(201,68,255,0.2);
+    color: var(--gray); font-family: 'Barlow', sans-serif; font-size: 13px;
+    font-weight: 700; padding: 8px 18px; border-radius: 20px; cursor: pointer;
+    transition: all 0.18s; letter-spacing: 0.3px;
+  }
+  .filter-tab:hover { border-color: rgba(201,68,255,0.5); color: var(--white); }
+  .filter-tab.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .all-article-card {
+    background: #0a000f; border: 1px solid rgba(201,68,255,0.15);
+    border-radius: 14px; overflow: hidden; cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .all-article-card:hover { transform: translateY(-4px); border-color: rgba(201,68,255,0.4); box-shadow: 0 12px 36px rgba(0,0,0,0.4); }
+  .all-article-card:hover .all-card-title { color: var(--yellow); }
+  .all-card-img { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; font-size:40px; }
+  .all-card-body { padding: 16px 18px 20px; }
+  .all-card-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .all-card-title { font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:900; color:var(--white); line-height:1.1; margin-bottom:8px; transition:color 0.2s; }
+  .all-card-meta { font-size:12px; color:var(--gray2); margin-top:8px; }
+  @media(max-width:960px){ #all-articles-grid{ grid-template-columns:1fr; } #all-articles-view{ padding:32px 20px 60px; } }
+</style>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-row">
@@ -827,18 +872,14 @@
 <script>
 const articles = {
   ua: {
-    tags: ['Marketing', 'Featured'],
-    tagTypes: ['tag-purple', 'tag-yellow'],
+    tags: ['Marketing', 'Featured'], tagTypes: ['tag-purple','tag-yellow'],
+    category: 'marketing',
     title: 'Why Your UA Strategy Is Failing (And How to Fix It in 30 Days)',
     subtitle: 'Most studios burn budget on user acquisition without a clear creative strategy. We break down the exact framework CaptainSide uses to turn failing campaigns into top-chart launches.',
-    author: 'CaptainSide Team',
-    authorInitials: 'CS',
-    authorColor: 'rgba(201,68,255,0.2)',
-    authorTextColor: 'var(--purple)',
-    date: 'March 17, 2026',
-    readTime: '8 min read',
-    icon: '📈',
-    iconBg: 'linear-gradient(135deg,#0a0a1e,#18002A)',
+    author: 'CaptainSide Team', authorInitials: 'CS',
+    authorColor: 'rgba(201,68,255,0.2)', authorTextColor: 'var(--purple)',
+    date: 'March 17, 2026', readTime: '8 min read',
+    icon: '📈', iconBg: 'linear-gradient(135deg,#0a0a1e,#18002A)',
     body: `
       <h2>The Problem Nobody Talks About</h2>
       <p>Every week we talk to developers who are spending thousands on UA and seeing next to nothing in return. The creative is there. The budget is there. But the strategy? That's where things fall apart.</p>
@@ -853,18 +894,14 @@ const articles = {
     `
   },
   cpi: {
-    tags: ['CPI', 'Analytics'],
-    tagTypes: ['tag-yellow', 'tag-white'],
+    tags: ['CPI', 'Analytics'], tagTypes: ['tag-yellow','tag-white'],
+    category: 'analytics',
     title: 'What a Good CPI Actually Looks Like in 2026',
     subtitle: 'Benchmarks shift every year. Here\'s what CaptainSide is seeing across genres right now and what you should be aiming for.',
-    author: 'CaptainSide Team',
-    authorInitials: 'CS',
-    authorColor: 'rgba(255,214,0,0.15)',
-    authorTextColor: 'var(--yellow)',
-    date: 'March 14, 2026',
-    readTime: '5 min read',
-    icon: '🎯',
-    iconBg: 'linear-gradient(135deg,#0d1a2e,#0d3040)',
+    author: 'CaptainSide Team', authorInitials: 'CS',
+    authorColor: 'rgba(255,214,0,0.15)', authorTextColor: 'var(--yellow)',
+    date: 'March 14, 2026', readTime: '5 min read',
+    icon: '🎯', iconBg: 'linear-gradient(135deg,#0d1a2e,#0d3040)',
     body: `
       <h2>CPI in 2026: A Snapshot</h2>
       <p>Cost per install has shifted significantly over the last two years. Privacy changes, platform algorithm updates, and a more saturated market have pushed CPIs up across most casual genres. Understanding where your game fits is the first step to knowing whether your campaign is healthy.</p>
@@ -876,18 +913,14 @@ const articles = {
     `
   },
   creative: {
-    tags: ['Creatives', 'Case Study'],
-    tagTypes: ['tag-purple', 'tag-green'],
+    tags: ['Creatives', 'Case Study'], tagTypes: ['tag-purple','tag-green'],
+    category: 'creatives',
     title: 'The 3 Creative Formats That Are Converting Right Now',
-    subtitle: 'Gameplay loops, UGC-style, and "fail ads" are dominating our top campaigns. We show you why — with real data.',
-    author: 'CaptainSide Team',
-    authorInitials: 'CS',
-    authorColor: 'rgba(201,68,255,0.2)',
-    authorTextColor: 'var(--purple)',
-    date: 'March 10, 2026',
-    readTime: '6 min read',
-    icon: '✨',
-    iconBg: 'linear-gradient(135deg,#1a0030,#2d0050)',
+    subtitle: 'Gameplay loops, UGC-style, and "fail ads" are dominating our top campaigns. We show you why with real data.',
+    author: 'CaptainSide Team', authorInitials: 'CS',
+    authorColor: 'rgba(201,68,255,0.2)', authorTextColor: 'var(--purple)',
+    date: 'March 10, 2026', readTime: '6 min read',
+    icon: '✨', iconBg: 'linear-gradient(135deg,#1a0030,#2d0050)',
     body: `
       <h2>Format 1: The Pure Gameplay Loop</h2>
       <p>No voiceover, no text overlay, no clever editing. Just the core satisfying action of your game, on a loop, for 15 seconds. These ads feel raw, but they perform because they're honest. The player knows exactly what they're getting.</p>
@@ -900,18 +933,14 @@ const articles = {
     `
   },
   retention: {
-    tags: ['Retention', 'Live Ops'],
-    tagTypes: ['tag-yellow', 'tag-white'],
+    tags: ['Retention', 'Live Ops'], tagTypes: ['tag-yellow','tag-white'],
+    category: 'liveops',
     title: 'Retention Is Your Real Metric. Here\'s How to Fix It Early',
     subtitle: 'D1, D7, D30 — what these numbers mean for your publishing deal, and the early design decisions that make all the difference.',
-    author: 'CaptainSide Team',
-    authorInitials: 'CS',
-    authorColor: 'rgba(34,197,94,0.15)',
-    authorTextColor: '#4ade80',
-    date: 'March 5, 2026',
-    readTime: '7 min read',
-    icon: '🔄',
-    iconBg: 'linear-gradient(135deg,#0a1a10,#0a2e1a)',
+    author: 'CaptainSide Team', authorInitials: 'CS',
+    authorColor: 'rgba(34,197,94,0.15)', authorTextColor: '#4ade80',
+    date: 'March 5, 2026', readTime: '7 min read',
+    icon: '🔄', iconBg: 'linear-gradient(135deg,#0a1a10,#0a2e1a)',
     body: `
       <h2>Why Retention Defines Your Deal</h2>
       <p>When we evaluate a game at CaptainSide, the first thing we look at after the core loop is the retention curve. Not because it's the most exciting metric — but because it tells us everything about whether we can profitably scale UA spend.</p>
@@ -924,18 +953,14 @@ const articles = {
     `
   },
   softlaunch: {
-    tags: ['Strategy'],
-    tagTypes: ['tag-purple'],
+    tags: ['Strategy'], tagTypes: ['tag-purple'],
+    category: 'strategy',
     title: 'How to Nail Your Soft Launch',
     subtitle: 'The markets to test in, the metrics to hit, and when to actually pull the trigger on a global rollout.',
-    author: 'CaptainSide Team',
-    authorInitials: 'CS',
-    authorColor: 'rgba(201,68,255,0.2)',
-    authorTextColor: 'var(--purple)',
-    date: 'March 1, 2026',
-    readTime: '4 min read',
-    icon: '🚀',
-    iconBg: 'linear-gradient(135deg,#1a1000,#3a2800)',
+    author: 'CaptainSide Team', authorInitials: 'CS',
+    authorColor: 'rgba(201,68,255,0.2)', authorTextColor: 'var(--purple)',
+    date: 'March 1, 2026', readTime: '4 min read',
+    icon: '🚀', iconBg: 'linear-gradient(135deg,#1a1000,#3a2800)',
     body: `
       <h2>Choosing Your Soft Launch Markets</h2>
       <p>Soft launch is not a dress rehearsal. It's a data collection exercise. Your goal is to get statistically meaningful UA data in markets that are cost-efficient, without poisoning your ASO score in high-value markets like the US or UK before you're ready.</p>
@@ -946,18 +971,14 @@ const articles = {
     `
   },
   store: {
-    tags: ['ASO'],
-    tagTypes: ['tag-yellow'],
+    tags: ['ASO'], tagTypes: ['tag-yellow'],
+    category: 'marketing',
     title: 'App Store Optimisation That Actually Works',
     subtitle: 'Your icon, screenshots, and short description are your first ad. Here\'s how to make them count.',
-    author: 'CaptainSide Team',
-    authorInitials: 'CS',
-    authorColor: 'rgba(255,214,0,0.15)',
-    authorTextColor: 'var(--yellow)',
-    date: 'February 24, 2026',
-    readTime: '5 min read',
-    icon: '⭐',
-    iconBg: 'linear-gradient(135deg,#001a1a,#003030)',
+    author: 'CaptainSide Team', authorInitials: 'CS',
+    authorColor: 'rgba(255,214,0,0.15)', authorTextColor: 'var(--yellow)',
+    date: 'February 24, 2026', readTime: '5 min read',
+    icon: '⭐', iconBg: 'linear-gradient(135deg,#001a1a,#003030)',
     body: `
       <h2>Your Icon Is Your First Impression</h2>
       <p>On a search results page, your icon and your rating are the only things that exist before a player decides whether to read your description or tap away. Most developers treat the icon as branding. That's wrong. Treat it as a conversion asset.</p>
@@ -973,9 +994,7 @@ const articles = {
 function openArticle(id) {
   const a = articles[id];
   if (!a) return;
-
-  const tagsHtml = a.tags.map((t, i) => `<span class="tag ${a.tagTypes[i]}">${t}</span>`).join('');
-
+  const tagsHtml = a.tags.map((t,i) => `<span class="tag ${a.tagTypes[i]}">${t}</span>`).join('');
   document.getElementById('article-content').innerHTML = `
     <div class="hero-tags" style="padding-top:0">${tagsHtml}</div>
     <div class="article-hero-img">
@@ -992,22 +1011,91 @@ function openArticle(id) {
     </div>
     <div class="article-body">${a.body}</div>
   `;
-
   document.getElementById('blog-index').style.display = 'none';
+  document.getElementById('all-articles-view').style.display = 'none';
   document.getElementById('article-view').classList.add('active');
   document.getElementById('breadcrumb').innerHTML = `
     <a href="#" onclick="showBlog()">Home</a>
     <span class="sep">›</span>
     <a href="#" onclick="showBlog()">Blog</a>
     <span class="sep">›</span>
-    <span class="current">${a.title.substring(0, 40)}...</span>
+    <span class="current">${a.title.substring(0,40)}...</span>
   `;
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildAllArticlesGrid(category) {
+  const grid = document.getElementById('all-articles-grid');
+  const noResults = document.getElementById('no-results');
+  const keys = Object.keys(articles);
+  const filtered = category === 'all' ? keys : keys.filter(k => articles[k].category === category);
+
+  if (filtered.length === 0) {
+    grid.style.display = 'none';
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+  grid.style.display = 'grid';
+
+  grid.innerHTML = filtered.map(id => {
+    const a = articles[id];
+    const tagsHtml = a.tags.map((t,i) => `<span class="tag ${a.tagTypes[i]}" style="font-size:10px;padding:3px 9px">${t}</span>`).join('');
+    return `
+      <div class="all-article-card" onclick="openArticle('${id}')">
+        <div class="all-card-img" style="background:${a.iconBg}">${a.icon}</div>
+        <div class="all-card-body">
+          <div class="all-card-tags">${tagsHtml}</div>
+          <div class="all-card-title">${a.title}</div>
+          <div class="all-card-meta">${a.date} · ${a.readTime}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function showAllArticles(category) {
+  document.getElementById('blog-index').style.display = 'none';
+  document.getElementById('article-view').classList.remove('active');
+  document.getElementById('all-articles-view').style.display = 'block';
+
+  const label = category === 'all' ? 'All Articles' : category.charAt(0).toUpperCase() + category.slice(1);
+  document.getElementById('all-articles-heading').textContent = label;
+
+  // sync filter tabs
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase().replace(' ', '') === category || (category === 'all' && btn.textContent === 'All'));
+  });
+
+  // sync sidebar category items in blog-index (for when user returns)
+  document.querySelectorAll('.category-item').forEach(item => {
+    const cat = item.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
+    item.classList.toggle('active', cat === category);
+  });
+
+  buildAllArticlesGrid(category);
+  document.getElementById('breadcrumb').innerHTML = `
+    <a href="#" onclick="showBlog()">Home</a>
+    <span class="sep">›</span>
+    <a href="#" onclick="showBlog()">Blog</a>
+    <span class="sep">›</span>
+    <span class="current">${label}</span>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterArticles(category, btn) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const label = category === 'all' ? 'All Articles' : category.charAt(0).toUpperCase() + category.slice(1);
+  document.getElementById('all-articles-heading').textContent = label;
+  buildAllArticlesGrid(category);
 }
 
 function showBlog() {
   document.getElementById('blog-index').style.display = 'block';
   document.getElementById('article-view').classList.remove('active');
+  document.getElementById('all-articles-view').style.display = 'none';
   document.getElementById('breadcrumb').innerHTML = `
     <a href="#">Home</a>
     <span class="sep">›</span>
@@ -1016,6 +1104,9 @@ function showBlog() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
+
+</body>
+</html>
 
 </body>
 </html>
